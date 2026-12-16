@@ -8,28 +8,38 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="【Emily】">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#D9A9A0">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
+<script>
+  // ホーム画面のアイコンから開いたときだけ、すぐにアプリへ移る
+  var APP = 'https://script.google.com/macros/s/AKfycbxydu7GBwQKJ3xojjQKm2ydQODXVDRxHQaRJxXV3U7jWSc6UuAR8bH7JM-elMbo4Kqimg/exec';
+  var standalone = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  if (standalone) location.replace(APP);
+</script>
 <style>
-  html, body { margin: 0; height: 100%; background: #F9F1EC; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
-  #help { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-          display: none; font: 13px -apple-system, sans-serif; background: #fff; color: #B9847A; padding: 8px 14px;
-          border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.15); text-decoration: none; }
+  html, body { margin: 0; min-height: 100%; background: #F9F1EC; color: #5A4A45;
+               font: 15px/1.7 -apple-system, "Hiragino Sans", sans-serif; text-align: center; }
+  main { padding: calc(48px + env(safe-area-inset-top)) 24px 40px; }
+  img { width: 160px; height: 160px; border-radius: 36px; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+  h1 { font-size: 20px; color: #B9847A; margin: 20px 0 8px; }
+  ol { text-align: left; display: inline-block; margin: 8px auto 24px; padding-left: 1.4em; }
+  a.btn { display: inline-block; background: #D9A9A0; color: #fff; text-decoration: none; font-weight: 700;
+          padding: 12px 28px; border-radius: 999px; }
 </style>
 </head>
 <body>
-<iframe id="app" src="https://script.google.com/macros/s/AKfycbxydu7GBwQKJ3xojjQKm2ydQODXVDRxHQaRJxXV3U7jWSc6UuAR8bH7JM-elMbo4Kqimg/exec" allow="clipboard-write"></iframe>
-<!-- 開けないとき（Googleのログインが iframe の中で出せないなど）の逃げ道 -->
-<a id="help" href="https://script.google.com/macros/s/AKfycbxydu7GBwQKJ3xojjQKm2ydQODXVDRxHQaRJxXV3U7jWSc6UuAR8bH7JM-elMbo4Kqimg/exec" target="_top">開かないときはこちら</a>
-<script>
-  // 8秒たっても読み込みが終わらないときだけ、逃げ道のボタンを出す
-  var loaded = false;
-  document.getElementById('app').addEventListener('load', function () { loaded = true; });
-  setTimeout(function () { if (!loaded) document.getElementById('help').style.display = 'block'; }, 8000);
-</script>
+<main>
+  <img src="apple-touch-icon.png" alt="">
+  <h1>【Emily】</h1>
+  <ol>
+    <li>下（または上）の共有ボタン（□に↑）を押す</li>
+    <li>「ホーム画面に追加」を押す</li>
+    <li>ホーム画面のアイコンから開く</li>
+  </ol>
+  <div><a class="btn" href="https://script.google.com/macros/s/AKfycbxydu7GBwQKJ3xojjQKm2ydQODXVDRxHQaRJxXV3U7jWSc6UuAR8bH7JM-elMbo4Kqimg/exec">アプリを開く</a></div>
+</main>
 </body>
 </html>
