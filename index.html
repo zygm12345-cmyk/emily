@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>【Emily】</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="【Emily】">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#D9A9A0">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  html, body { margin: 0; height: 100%; background: #F9F1EC; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  #help { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+          display: none; font: 13px -apple-system, sans-serif; background: #fff; color: #B9847A; padding: 8px 14px;
+          border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.15); text-decoration: none; }
+</style>
+</head>
+<body>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbxydu7GBwQKJ3xojjQKm2ydQODXVDRxHQaRJxXV3U7jWSc6UuAR8bH7JM-elMbo4Kqimg/exec" allow="clipboard-write"></iframe>
+<!-- 開けないとき（Googleのログインが iframe の中で出せないなど）の逃げ道 -->
+<a id="help" href="https://script.google.com/macros/s/AKfycbxydu7GBwQKJ3xojjQKm2ydQODXVDRxHQaRJxXV3U7jWSc6UuAR8bH7JM-elMbo4Kqimg/exec" target="_top">開かないときはこちら</a>
+<script>
+  // 8秒たっても読み込みが終わらないときだけ、逃げ道のボタンを出す
+  var loaded = false;
+  document.getElementById('app').addEventListener('load', function () { loaded = true; });
+  setTimeout(function () { if (!loaded) document.getElementById('help').style.display = 'block'; }, 8000);
+</script>
+</body>
+</html>
